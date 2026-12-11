@@ -1,7 +1,15 @@
-# .gitignore para o P0
-## ambiente virtual 
-.venv
+# .gitignore do P0 (primalGit)
 
-## variáveis de ambiente
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente
 .env
 
+# Caches Python
+__pycache__/
+*.pyc
+
+# Saídas geradas pela CLI
+relatorio.md
+resumos.json

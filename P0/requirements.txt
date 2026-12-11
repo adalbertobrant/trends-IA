@@ -1,1 +1,2 @@
-# arquivo com as bibliotecas do projeto
+# Dependências do projeto (P0/primalGit)
+aiohttp>=3.9,<4
