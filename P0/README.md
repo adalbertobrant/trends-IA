@@ -4,6 +4,18 @@ CLI em Python que percorre os **subdiretórios diretos** de uma pasta (ex.: `~/g
 
 > Versão: P0 (protótipo inicial)
 
+## Introdução (contexto original)
+
+Sou uma pessoa criativa e com muitas necessidades igual todo mundo.
+Quando me deparo com a urgência de obter o objeto necessitado, como a maioria,
+procuro soluções que estejam dentro do meu orçamento, infelizmente como o mesmo
+é muito limitado, tenho que sempre colocar a mão na massa para resolver.
+
+O primalGit (pg) vem para me ajudar a resolver essa necessidade que é saber lendo apenas um texto
+todos os projetos que já desenvolvi no passado, assim sei exatamente o que está em cada diretório
+do meu git e github. Como não quero que os dados sejam lidos por IA não local, irei
+desenvolver o mesmo utilizando um modelo local (gemma).
+
 ## O que faz
 
 - Lista apenas os subdiretórios de 1º nível do diretório informado.
@@ -12,11 +24,19 @@ CLI em Python que percorre os **subdiretórios diretos** de uma pasta (ex.: `~/g
 - Gera um arquivo JSON com o resultado (`resumos.json` por padrão).
 - Se não encontrar `README.md`, registra no JSON a ação `pedir_resumo` com o caminho do README esperado.
 
+## Fluxo de trabalho / metodologia
+
+- O pg é uma aplicação CLI que gera um relatório com o resumo (máximo de 100 caracteres) sobre cada projeto.
+- Percorre cada subdiretório direto e coleta os 1200 caracteres iniciais do arquivo `README.md`. Caso não exista,
+  o pg retorna o caminho do diretório/README esperado e a mensagem de orientação para criar o `README.md` e rodar novamente.
+- O pg envia por stream para a LLM local (Ollama/gemma) os primeiros 1200 caracteres e grava o retorno no arquivo de saída.
+- Sistema desenvolvido em Python (3.11+; testado com 3.14) utilizando ambiente virtual. O acesso à LLM é feito por API local.
+
 ## Requisitos
 
 - Python 3.11+ (testado com Python 3.14)
 - [Ollama](https://ollama.com/) instalado e rodando localmente
-- Modelo baixado no Ollama (nesta versão o modelo está fixo no código como `gemma4:e4b`)
+- Modelo baixado no Ollama (nesta versão P0 o modelo está fixo no código como `gemma4:e4b`)
 
 ## Instalação
 
